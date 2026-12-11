@@ -109,3 +109,4 @@ Activar GitHub Pages (rama main, carpeta raíz).
    (el "Ahorrás $ 190" del Pack x2 sale de los precios: 2 x $ 790 = $ 1.580).
 10. Secciones: producto, descripción, cómo comprar y preguntas.
 11. Cobrar con Mercado Pago Checkout Pro conectado al carrito (total exacto, sin links por producto), clave secreta en Netlify, en modo prueba.
+12. Pantalla de pago: botón "Pagar ahora"; debajo, en letra chica, "Pago seguro con Mercado Pago" con un candadito; mientras carga dice "Llevándote al pago seguro…".

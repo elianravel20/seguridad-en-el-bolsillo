@@ -319,3 +319,7 @@ mark.falta { background: #ffd400; color: #000; font-weight: 900; padding: 0 .3em
 .resultado { text-align: center; padding: 32px 20px; }
 .resultado h1 { font-size: clamp(1.5rem, 6vw, 2rem); }
 .resultado p { color: var(--texto-suave); }
+
+/* ===== Pago seguro (debajo de Pagar ahora) ===== */
+.pago-seguro { display: flex; align-items: center; justify-content: center; gap: 6px; margin: .6rem 0 0; font-size: .85rem; color: var(--texto-suave); }
+.pago-seguro svg { flex: none; }

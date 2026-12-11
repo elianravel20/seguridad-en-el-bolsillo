@@ -82,7 +82,7 @@
     if (!datosCompletos()) return;
     aviso.hidden = true;
     botonTarjeta.disabled = true;
-    botonTarjeta.textContent = "Conectando con Mercado Pago…";
+    botonTarjeta.textContent = "Llevándote al pago seguro…";
 
     const cliente = datosCliente();
     fetch("/.netlify/functions/crear-pago", {
