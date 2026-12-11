@@ -19,12 +19,14 @@ Responder siempre corto y en español.
 ## Cómo está armada esta tienda
 
 - `productos.js`: lista de productos. Para agregar uno se copia un bloque y se cambian los datos.
-- `config.js`: WhatsApp (número y mensaje) y datos bancarios.
+  Cada producto tiene `opciones` (ej.: 1 unidad y Pack x2), cada una con su precio y su `linkMercadoPago`.
+- `config.js`: WhatsApp (número y mensaje), datos bancarios y preguntas frecuentes. XXXX = dato que falta.
 - `css/estilos.css`: colores solo en las 3 variables del principio.
 - `img/`: imagen-1.jpg a imagen-6.jpg (reemplazar con el mismo nombre).
-- Páginas: `index.html` (portada), `producto.html?id=...`, `carrito.html`, `pago.html` (`?comprar=id` = Comprar ahora).
+- Páginas: `index.html` (portada), `producto.html?id=...`, `carrito.html`, `pago.html` (`?comprar=id&opcion=N&cantidad=N` = Comprar ahora).
+- La página del producto tiene formato de publicación: fotos grandes con miniaturas, título, precio, opción, cantidad, Comprar ahora, Agregar al carrito, descripción y preguntas frecuentes.
 - Animaciones: GSAP, ScrollTrigger y Lenis por CDN (si no cargan, la página funciona igual).
-- Pago con tarjeta en modo demostración: no pide ni guarda datos de tarjeta. Si el pedido es de un solo producto con `linkMercadoPago`, abre ese link.
+- Pago con tarjeta en modo demostración: no pide ni guarda datos de tarjeta. Si el pedido es de una sola opción con `linkMercadoPago`, abre ese link.
 
 ## Datos de la ficha
 
@@ -90,3 +92,11 @@ Mensaje automático general: Hola, quiero más información.
 
 12. PUBLICAR
 Activar GitHub Pages (rama main, carpeta raíz).
+
+## Cambios pedidos después (mandan sobre la ficha)
+
+1. No inventar nada. Un solo producto: Alarma personal con linterna.
+2. El pack de 2 no es otro producto: es una opción del mismo (1 unidad $ 790 o Pack x2 $ 1.390).
+3. Página del producto como una publicación de tienda online (sin copiar logo, nombre ni colores de Mercado Libre).
+4. Fotos: lugares listos (imagen-1.jpg a imagen-6.jpg) para cambiarlas por las del dueño.
+5. Datos que faltan: XXXX bien visible.

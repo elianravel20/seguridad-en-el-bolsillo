@@ -1,10 +1,17 @@
 // Página de pago.
-// - pago.html?comprar=ID  → "Comprar ahora": solo ese producto.
+// - pago.html?comprar=ID&opcion=N&cantidad=N  → "Comprar ahora": solo ese producto.
 // - pago.html             → todo lo que hay en el carrito.
 (function () {
-  const idComprar = new URLSearchParams(location.search).get("comprar");
-  const compraDirecta = idComprar && buscarProducto(idComprar);
-  const pedido = compraDirecta ? [{ id: idComprar, cantidad: 1 }] : leerCarrito();
+  const parametros = new URLSearchParams(location.search);
+  const idComprar = parametros.get("comprar");
+  const productoDirecto = idComprar && buscarProducto(idComprar);
+  const pedido = productoDirecto
+    ? [{
+        id: idComprar,
+        opcion: productoDirecto.opciones[Number(parametros.get("opcion"))] ? Number(parametros.get("opcion")) : 0,
+        cantidad: Math.max(1, Math.min(99, parseInt(parametros.get("cantidad"), 10) || 1))
+      }]
+    : leerCarrito();
 
   if (pedido.length === 0) {
     document.getElementById("pago-contenido").hidden = true;
@@ -16,9 +23,10 @@
   let total = 0;
   document.getElementById("resumen-lista").innerHTML = pedido.map(function (item) {
     const p = buscarProducto(item.id);
-    const subtotal = p.precio * item.cantidad;
+    const o = buscarOpcion(p, item.opcion);
+    const subtotal = o.precio * item.cantidad;
     total += subtotal;
-    return "<li><span>" + item.cantidad + " × " + escaparHTML(p.nombre) + "</span><span>" + formatoPrecio(subtotal) + "</span></li>";
+    return "<li><span>" + item.cantidad + " × " + escaparHTML(p.nombre) + " (" + escaparHTML(o.nombre) + ")</span><span>" + formatoPrecio(subtotal) + "</span></li>";
   }).join("");
   document.getElementById("resumen-total").textContent = formatoPrecio(total);
 
@@ -52,10 +60,10 @@
   // Tarjeta (Mercado Pago). No se piden ni se guardan datos de tarjeta.
   document.getElementById("pagar-tarjeta").addEventListener("click", function () {
     if (!datosCompletos()) return;
-    // Si el pedido es de un solo producto y tiene link de Mercado Pago, se abre ese link.
-    const p = pedido.length === 1 ? buscarProducto(pedido[0].id) : null;
-    if (p && p.linkMercadoPago) {
-      window.open(p.linkMercadoPago, "_blank", "noopener");
+    // Si el pedido es de una sola opción y tiene link de Mercado Pago, se abre ese link.
+    const o = pedido.length === 1 ? buscarOpcion(buscarProducto(pedido[0].id), pedido[0].opcion) : null;
+    if (o && o.linkMercadoPago) {
+      window.open(o.linkMercadoPago, "_blank", "noopener");
       return;
     }
     document.getElementById("aviso-demo").hidden = false;
@@ -67,7 +75,8 @@
     const c = datosCliente();
     const lineas = pedido.map(function (item) {
       const p = buscarProducto(item.id);
-      return "- " + item.cantidad + " x " + p.nombre + " (" + formatoPrecio(p.precio * item.cantidad) + ")";
+      const o = buscarOpcion(p, item.opcion);
+      return "- " + item.cantidad + " x " + p.nombre + ", " + o.nombre + " (" + formatoPrecio(o.precio * item.cantidad) + ")";
     });
     const mensaje =
       "Hola, quiero hacer este pedido:\n\n" +

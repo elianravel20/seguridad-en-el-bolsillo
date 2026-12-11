@@ -26,14 +26,34 @@ function escaparHTML(texto) {
   });
 }
 
+// Opción elegida de un producto (1 unidad, pack, etc.)
+function buscarOpcion(producto, indice) {
+  return producto.opciones[indice] || producto.opciones[0];
+}
+
+// Precio mínimo de un producto (para la tarjeta de la portada)
+function precioDesde(producto) {
+  return Math.min.apply(null, producto.opciones.map(function (o) { return o.precio; }));
+}
+
+// Marca bien visible los datos que faltan (XXXX)
+function textoConFaltantes(texto) {
+  return escaparHTML(texto).replace(/XXXX/g, '<mark class="falta">XXXX</mark>');
+}
+
 // ----- Carrito (se guarda en el navegador) -----
+// Cada item: { id, opcion (número de la opción), cantidad }
 const CLAVE_CARRITO = "carrito-seguridad-en-el-bolsillo";
 
 function leerCarrito() {
   try {
     const datos = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-    // Solo productos que siguen existiendo
-    return datos.filter(function (item) { return buscarProducto(item.id) && item.cantidad > 0; });
+    return datos.filter(function (item) {
+      const p = buscarProducto(item.id);
+      if (!p || !(item.cantidad > 0)) return false;
+      if (!p.opciones[item.opcion]) item.opcion = 0;
+      return true;
+    });
   } catch (e) {
     return [];
   }
@@ -44,28 +64,36 @@ function guardarCarrito(carrito) {
   actualizarIconoCarrito();
 }
 
-function agregarAlCarrito(id, cantidad) {
+function buscarItem(carrito, id, opcion) {
+  return carrito.find(function (i) { return i.id === id && i.opcion === opcion; });
+}
+
+function agregarAlCarrito(id, opcion, cantidad) {
   const carrito = leerCarrito();
-  const item = carrito.find(function (i) { return i.id === id; });
-  if (item) item.cantidad += cantidad || 1;
-  else carrito.push({ id: id, cantidad: cantidad || 1 });
+  const item = buscarItem(carrito, id, opcion);
+  if (item) item.cantidad = Math.min(99, item.cantidad + cantidad);
+  else carrito.push({ id: id, opcion: opcion, cantidad: cantidad });
   guardarCarrito(carrito);
 }
 
-function cambiarCantidad(id, cambio) {
+function cambiarCantidad(id, opcion, cambio) {
   const carrito = leerCarrito();
-  const item = carrito.find(function (i) { return i.id === id; });
+  const item = buscarItem(carrito, id, opcion);
   if (!item) return;
   item.cantidad = Math.max(1, Math.min(99, item.cantidad + cambio));
   guardarCarrito(carrito);
 }
 
-function borrarDelCarrito(id) {
-  guardarCarrito(leerCarrito().filter(function (i) { return i.id !== id; }));
+function borrarDelCarrito(id, opcion) {
+  guardarCarrito(leerCarrito().filter(function (i) { return !(i.id === id && i.opcion === opcion); }));
 }
 
-function vaciarCarrito() {
-  guardarCarrito([]);
+// Preguntas frecuentes desde config.js
+function dibujarPreguntas(contenedor) {
+  if (!contenedor) return;
+  contenedor.innerHTML = CONFIG.preguntas.map(function (p) {
+    return "<details><summary>" + escaparHTML(p.pregunta) + "</summary><p>" + escaparHTML(p.respuesta) + "</p></details>";
+  }).join("");
 }
 
 function actualizarIconoCarrito() {
