@@ -21,11 +21,11 @@ Responder siempre corto y en español.
 - `productos.js`: lista de productos. Para agregar uno se copia un bloque y se cambian los datos.
   Cada producto tiene `opciones` (ej.: 1 unidad y Pack x2), cada una con su precio y su `linkMercadoPago`.
 - `config.js`: WhatsApp (número y mensaje), datos bancarios y preguntas frecuentes. XXXX = dato que falta.
-- `css/estilos.css`: colores solo en las 3 variables del principio.
-- `img/`: imagen-1.jpg a imagen-6.jpg (reemplazar con el mismo nombre).
-- Páginas: `index.html` (portada), `producto.html?id=...`, `carrito.html`, `pago.html` (`?comprar=id&opcion=N&cantidad=N` = Comprar ahora).
-- La página del producto tiene formato de publicación: fotos grandes con miniaturas, título, precio, opción, cantidad, Comprar ahora, Agregar al carrito, descripción y preguntas frecuentes.
-- Animaciones: GSAP, ScrollTrigger y Lenis por CDN (si no cargan, la página funciona igual).
+- `css/estilos.css`: colores solo en las 3 variables del principio (naranja, rojo, fondo claro).
+- `img/`: imagen-1.jpg a imagen-6.jpg (fotos del dueño, 1000x1000). imagen-5 = Pack x2.
+- Páginas: `index.html` (muestra el producto directo; `?id=` para otro producto), `carrito.html`, `pago.html` (`?comprar=id&opcion=N&cantidad=N` = Comprar ahora). `producto.html` solo redirige a index.html.
+- Una sola página: producto (fotos, precio, opción, cantidad, Comprar ahora, Agregar al carrito), descripción, cómo comprar y preguntas. En celular hay una barra fija con precio y Comprar ahora.
+- Animaciones suaves sin librerías: aparecer al bajar, botones que reaccionan y pulso en Comprar ahora.
 - Pago con tarjeta en modo demostración: no pide ni guarda datos de tarjeta. Si el pedido es de una sola opción con `linkMercadoPago`, abre ese link.
 
 ## Datos de la ficha
@@ -100,3 +100,9 @@ Activar GitHub Pages (rama main, carpeta raíz).
 3. Página del producto como una publicación de tienda online (sin copiar logo, nombre ni colores de Mercado Libre).
 4. Fotos: lugares listos (imagen-1.jpg a imagen-6.jpg) para cambiarlas por las del dueño.
 5. Datos que faltan: XXXX bien visible.
+6. Sin portada: al entrar se ve el producto directo con foto, precio, opciones y Comprar ahora.
+7. Estilo llamativo y simple: naranja y rojo con fondo claro, precio y botones grandes.
+8. Animaciones suaves: aparecer al bajar, botones que reaccionan, pulso sutil en Comprar ahora.
+9. Nada de urgencia falsa: sin cuentas regresivas ni stock inventado. Ofertas solo con datos del dueño
+   (el "Ahorrás $ 190" del Pack x2 sale de los precios: 2 x $ 790 = $ 1.580).
+10. Secciones: producto, descripción, cómo comprar y preguntas.

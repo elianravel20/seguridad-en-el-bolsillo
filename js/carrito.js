@@ -8,7 +8,7 @@
     if (carrito.length === 0) {
       contenedor.innerHTML =
         '<div class="vacio"><p>Tu carrito está vacío.</p>' +
-        '<a href="index.html#productos" class="boton">Ver productos</a></div>';
+        '<a href="index.html" class="boton">Ver producto</a></div>';
       return;
     }
 
@@ -23,7 +23,7 @@
         '<li class="carrito-item">' +
           '<img src="' + escaparHTML(o.imagen || p.imagen) + '" alt="' + escaparHTML(p.nombre) + '" width="90" height="90">' +
           '<div>' +
-            '<p class="carrito-item__nombre"><a href="producto.html?id=' + encodeURIComponent(p.id) + '">' + escaparHTML(p.nombre) + '</a></p>' +
+            '<p class="carrito-item__nombre"><a href="index.html?id=' + encodeURIComponent(p.id) + '">' + escaparHTML(p.nombre) + '</a></p>' +
             '<p class="carrito-item__precio">' + escaparHTML(o.nombre) + ' · ' + formatoPrecio(o.precio) + ' c/u</p>' +
           '</div>' +
           '<div class="carrito-item__acciones">' +

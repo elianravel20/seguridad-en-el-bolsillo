@@ -23,7 +23,7 @@ const PRODUCTOS = [
       "Liviana y fácil de usar"
     ],
     imagen: "img/imagen-1.jpg",
-    imagenesExtra: ["img/imagen-3.jpg", "img/imagen-4.jpg", "img/imagen-6.jpg"],
+    imagenesExtra: ["img/imagen-2.jpg", "img/imagen-3.jpg", "img/imagen-4.jpg", "img/imagen-6.jpg"],
     opciones: [
       {
         nombre: "1 unidad",

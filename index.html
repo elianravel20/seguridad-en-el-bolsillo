@@ -2,116 +2,68 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seguridad en el bolsillo | Alarmas de seguridad personal en Uruguay</title>
-  <meta name="description" content="Alarmas de seguridad personal en Uruguay. Una alarma pequeña que suena fuerte cuando más la necesitás. Envíos a todo Uruguay.">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alarma personal con linterna | Seguridad en el bolsillo</title>
+  <meta name="description" content="Alarma personal con linterna: tirás de la traba y suena una sirena muy fuerte. 1 unidad o Pack x2. Envíos a todo Uruguay.">
+  <meta name="theme-color" content="#ff5c00">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Seguridad en el bolsillo | Alarmas de seguridad personal en Uruguay">
-  <meta property="og:description" content="Alarmas de seguridad personal en Uruguay. Una alarma pequeña que suena fuerte cuando más la necesitás. Envíos a todo Uruguay.">
+  <meta property="og:title" content="Alarma personal con linterna | Seguridad en el bolsillo">
+  <meta property="og:description" content="Alarma personal con linterna: tirás de la traba y suena una sirena muy fuerte. 1 unidad o Pack x2. Envíos a todo Uruguay.">
   <meta property="og:image" content="img/imagen-1.jpg">
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
 
   <header class="encabezado">
     <div class="contenedor encabezado__fila">
-      <a href="#inicio" class="marca" aria-label="Seguridad en el bolsillo, ir al inicio">
+      <a href="index.html" class="marca" aria-label="Seguridad en el bolsillo, ir al inicio">
         <img src="img/icono.svg" alt="" width="30" height="30">
         <span>Seguridad en el bolsillo</span>
       </a>
-      <nav id="menu" class="menu" aria-label="Menú principal">
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#productos">Productos</a>
-        <a href="#como-comprar">Cómo comprar</a>
-        <a href="#preguntas">Preguntas</a>
-      </nav>
       <a href="carrito.html" class="carrito-icono" data-carrito-enlace aria-label="Ver carrito">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
         <span class="carrito-icono__cantidad" data-carrito-cantidad data-vacio>0</span>
       </a>
-      <button class="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
   <main id="principal">
-    <!-- Banner principal -->
-    <section id="inicio" class="banner" data-banner>
-      <div class="contenedor banner__grid">
-        <div data-banner-texto>
-          <h1>Tu seguridad, siempre <span class="rojo">a mano</span></h1>
-          <p class="banner__bajada">Una alarma pequeña que suena fuerte cuando más la necesitás.</p>
-          <a href="#productos" class="boton boton--grande">Ver productos</a>
-        </div>
-        <div class="banner__visual" data-banner-visual>
-          <div class="banner__brillo" aria-hidden="true"></div>
-          <div class="banner__imagen" data-banner-mouse>
-            <img src="img/imagen-1.jpg" alt="Alarma personal con linterna de Seguridad en el bolsillo" width="1200" height="1000" fetchpriority="high">
-          </div>
-        </div>
+    <!-- Producto (se arma solo desde productos.js) -->
+    <section class="producto" aria-label="Producto">
+      <div class="contenedor" id="ficha-producto">
+        <noscript><p>Para ver el producto activá JavaScript en tu navegador.</p></noscript>
       </div>
     </section>
 
-    <!-- Cómo funciona -->
-    <section id="como-funciona" class="seccion funciona">
-      <div class="funciona__fondo" data-parallax="6">
-        <img src="img/imagen-2.jpg" alt="" width="1600" height="900" loading="lazy">
-      </div>
-      <div class="contenedor">
-        <div class="seccion__titulo" data-aparecer>
-          <h2>Cómo funciona</h2>
-        </div>
-        <ol class="pasos" data-aparecer-grupo>
-          <li class="paso"><h3>Colgala</h3></li>
-          <li class="paso"><h3>Tirá de la traba</h3></li>
-          <li class="paso"><h3>Suena la sirena</h3></li>
-        </ol>
-      </div>
-    </section>
+    <div class="contenedor secciones">
+      <!-- Descripción -->
+      <section id="descripcion" class="seccion" aria-labelledby="titulo-descripcion">
+        <div class="caja descripcion" id="descripcion-contenido" data-aparecer></div>
+      </section>
 
-    <!-- Productos (se arman solos desde productos.js) -->
-    <section id="productos" class="seccion seccion--superficie">
-      <div class="contenedor">
-        <div class="seccion__titulo" data-aparecer>
-          <h2>Productos</h2>
-        </div>
-        <div class="productos" id="lista-productos" data-aparecer-grupo></div>
-      </div>
-    </section>
-
-    <!-- Cómo comprar -->
-    <section id="como-comprar" class="seccion">
-      <div class="contenedor comprar">
-        <div class="comprar__imagen" data-aparecer>
-          <img src="img/imagen-6.jpg" alt="Alarma personal lista para colgar del bolso o las llaves" width="1000" height="1000" loading="lazy" data-parallax="4">
-        </div>
-        <div>
-          <div data-aparecer>
-            <h2>Cómo comprar</h2>
-          </div>
-          <ol class="pasos" data-aparecer-grupo>
+      <!-- Cómo comprar -->
+      <section id="como-comprar" class="seccion" aria-labelledby="titulo-comprar">
+        <div class="caja" data-aparecer>
+          <h2 id="titulo-comprar">Cómo comprar</h2>
+          <ol class="pasos">
             <li class="paso"><h3>Elegí tu alarma</h3></li>
             <li class="paso"><h3>Pagá con tarjeta o transferencia</h3></li>
             <li class="paso"><h3>La recibís en tu casa</h3></li>
           </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Preguntas frecuentes -->
-    <section id="preguntas" class="seccion seccion--superficie">
-      <div class="contenedor contenedor--angosto">
-        <div class="seccion__titulo" data-aparecer>
-          <h2>Preguntas frecuentes</h2>
+      <!-- Preguntas frecuentes (se arman desde config.js) -->
+      <section id="preguntas" class="seccion seccion--ancha" aria-labelledby="titulo-preguntas">
+        <div class="caja" data-aparecer>
+          <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+          <div class="preguntas" id="lista-preguntas"></div>
         </div>
-        <div class="preguntas" id="lista-preguntas"></div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="pie">
@@ -135,14 +87,10 @@
     </symbol>
   </svg>
 
-  <!-- Animaciones: GSAP, ScrollTrigger y Lenis -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <!-- Datos de la tienda -->
   <script src="productos.js" defer></script>
   <script src="config.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/inicio.js" defer></script>
+  <script src="js/producto.js" defer></script>
 </body>
 </html>

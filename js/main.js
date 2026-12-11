@@ -130,27 +130,6 @@ document.querySelectorAll("[data-whatsapp]").forEach(function (enlace) {
   enlace.rel = "noopener";
 });
 
-// ----- Menú en celular -----
-const botonMenu = document.querySelector(".menu-boton");
-const menu = document.getElementById("menu");
-
-function cerrarMenu() {
-  menu.classList.remove("abierto");
-  botonMenu.setAttribute("aria-expanded", "false");
-  botonMenu.setAttribute("aria-label", "Abrir menú");
-}
-
-if (botonMenu && menu) {
-  botonMenu.addEventListener("click", function () {
-    const abierto = menu.classList.toggle("abierto");
-    botonMenu.setAttribute("aria-expanded", abierto);
-    botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
-  });
-  menu.querySelectorAll("a").forEach(function (enlace) {
-    enlace.addEventListener("click", cerrarMenu);
-  });
-}
-
 // ----- Año en el pie -----
 document.querySelectorAll("[data-anio]").forEach(function (el) {
   el.textContent = new Date().getFullYear();
@@ -160,87 +139,25 @@ actualizarIconoCarrito();
 window.addEventListener("storage", actualizarIconoCarrito);
 
 // =====================================================================
-//  Animaciones (GSAP, ScrollTrigger y Lenis por CDN).
-//  Si no cargan, la página funciona igual, sin animaciones.
+//  Animaciones suaves (sin librerías): los elementos con data-aparecer
+//  aparecen al bajar. Si la persona pidió menos movimiento, no se animan.
 // =====================================================================
-function iniciarAnimaciones() {
+function activarAparecer() {
   const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (sinMovimiento || !window.gsap) return;
-
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-
-  // Scroll suave
-  if (window.Lenis) {
-    const lenis = new Lenis({ duration: 1.1, anchors: { offset: -84 } });
-    if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(function (tiempo) { lenis.raf(tiempo * 1000); });
-    gsap.ticker.lagSmoothing(0);
+  const elementos = document.querySelectorAll("[data-aparecer]:not(.visible)");
+  if (sinMovimiento || !("IntersectionObserver" in window)) {
+    elementos.forEach(function (el) { el.classList.add("visible"); });
+    return;
   }
-
-  // Banner: leve movimiento con el mouse
-  const imagenBanner = document.querySelector("[data-banner-mouse]");
-  if (imagenBanner && conMouse) {
-    const moverX = gsap.quickTo(imagenBanner, "x", { duration: .9, ease: "power3.out" });
-    const moverY = gsap.quickTo(imagenBanner, "y", { duration: .9, ease: "power3.out" });
-    const girarX = gsap.quickTo(imagenBanner, "rotationY", { duration: .9, ease: "power3.out" });
-    const girarY = gsap.quickTo(imagenBanner, "rotationX", { duration: .9, ease: "power3.out" });
-    gsap.set(imagenBanner, { transformPerspective: 900 });
-    window.addEventListener("mousemove", function (e) {
-      const x = e.clientX / window.innerWidth - .5;
-      const y = e.clientY / window.innerHeight - .5;
-      moverX(x * 18); moverY(y * 14); girarX(x * 6); girarY(-y * 6);
+  const observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observador.unobserve(e.target);
+      }
     });
-  }
-
-  if (!window.ScrollTrigger) return;
-
-  // Textos que aparecen al entrar
-  document.querySelectorAll("[data-aparecer]").forEach(function (el) {
-    gsap.from(el, {
-      y: 30, opacity: 0, duration: .9, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true }
-    });
-  });
-
-  // Grupos que aparecen uno tras otro
-  document.querySelectorAll("[data-aparecer-grupo]").forEach(function (grupo) {
-    gsap.from(grupo.children, {
-      y: 36, opacity: 0, duration: .85, stagger: .12, ease: "power3.out",
-      scrollTrigger: { trigger: grupo, start: "top 85%", once: true }
-    });
-  });
-
-  // Parallax suave en las imágenes
-  document.querySelectorAll("[data-parallax]").forEach(function (el) {
-    const cantidad = parseFloat(el.getAttribute("data-parallax")) || 8;
-    gsap.fromTo(el, { yPercent: -cantidad }, {
-      yPercent: cantidad, ease: "none",
-      scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true }
-    });
-  });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  elementos.forEach(function (el) { observador.observe(el); });
 }
 
-// Tarjetas que se inclinan en 3D al pasar el mouse (solo computadora)
-function activarInclinacion(contenedor) {
-  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (sinMovimiento || !conMouse || !window.gsap) return;
-
-  contenedor.querySelectorAll("[data-inclinar]").forEach(function (tarjeta) {
-    const girarX = gsap.quickTo(tarjeta, "rotationX", { duration: .5, ease: "power2.out" });
-    const girarY = gsap.quickTo(tarjeta, "rotationY", { duration: .5, ease: "power2.out" });
-    tarjeta.addEventListener("mousemove", function (e) {
-      const caja = tarjeta.getBoundingClientRect();
-      const x = (e.clientX - caja.left) / caja.width - .5;
-      const y = (e.clientY - caja.top) / caja.height - .5;
-      girarY(x * 8); girarX(-y * 8);
-    });
-    tarjeta.addEventListener("mouseleave", function () { girarX(0); girarY(0); });
-  });
-}
-
-// Se inicia cuando la página ya armó todo su contenido
-document.addEventListener("DOMContentLoaded", function () {
-  try { iniciarAnimaciones(); } catch (e) {}
-});
+document.addEventListener("DOMContentLoaded", activarAparecer);
