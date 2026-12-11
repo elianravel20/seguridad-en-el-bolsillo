@@ -1,3 +1,4 @@
+# Configuración de Netlify (publicación y función de pago con Mercado Pago).
 # Configuración de Netlify (no hace falta tocarla)
 [build]
   publish = "."
