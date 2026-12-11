@@ -43,7 +43,10 @@ function textoConFaltantes(texto) {
 
 // ----- Carrito (se guarda en el navegador) -----
 // Cada item: { id, opcion (número de la opción), cantidad }
-const CLAVE_CARRITO = "carrito-seguridad-en-el-bolsillo";
+// Clave del carrito: una por tienda (ej.: "carrito-seguridad-en-el-bolsillo")
+const CLAVE_CARRITO = "carrito-" + CONFIG.nombreTienda.toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const CLAVE_ULTIMO_PEDIDO = CLAVE_CARRITO + "-ultimo-pedido";
 
 function leerCarrito() {
   try {

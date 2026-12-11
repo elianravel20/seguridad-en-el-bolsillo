@@ -1,0 +1,14 @@
+# Configuración de Netlify (no hace falta tocarla)
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["productos.js", "config.js"]
+
+# Atajo: /api/crear-pago llama a la función
+[[redirects]]
+  from = "/api/crear-pago"
+  to = "/.netlify/functions/crear-pago"
+  status = 200

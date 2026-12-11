@@ -9,7 +9,7 @@
   if (!p) return;
 
   if (id) {
-    document.title = p.nombre + " | Seguridad en el bolsillo";
+    document.title = p.nombre + " | " + CONFIG.nombreTienda;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", p.nombre + ". " + p.descripcion);
   }
@@ -88,10 +88,9 @@
             '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#ico-whatsapp"/></svg>' +
             'Consultar por WhatsApp</a>' +
         '</div>' +
-        '<ul class="pub__datos">' +
-          '<li>' + iconoCheck + 'Envíos a todo Uruguay</li>' +
-          '<li>' + iconoCheck + 'Pagá con tarjeta o transferencia</li>' +
-        '</ul>' +
+        (CONFIG.ventajas.length ? '<ul class="pub__datos">' +
+          CONFIG.ventajas.map(function (v) { return '<li>' + iconoCheck + escaparHTML(v) + '</li>'; }).join("") +
+        '</ul>' : '') +
       '</div>' +
     '</div>' +
 

@@ -19,14 +19,16 @@ Responder siempre corto y en español.
 ## Cómo está armada esta tienda
 
 - `productos.js`: lista de productos. Para agregar uno se copia un bloque y se cambian los datos.
-  Cada producto tiene `opciones` (ej.: 1 unidad y Pack x2), cada una con su precio y su `linkMercadoPago`.
+  Cada producto tiene `opciones` (ej.: 1 unidad y Pack x2), cada una con su precio.
 - `config.js`: WhatsApp (número y mensaje), datos bancarios y preguntas frecuentes. XXXX = dato que falta.
 - `css/estilos.css`: colores solo en las 3 variables del principio (naranja, rojo, fondo claro).
 - `img/`: imagen-1.jpg a imagen-6.jpg (fotos del dueño, 1000x1000). imagen-5 = Pack x2.
 - Páginas: `index.html` (muestra el producto directo; `?id=` para otro producto), `carrito.html`, `pago.html` (`?comprar=id&opcion=N&cantidad=N` = Comprar ahora). `producto.html` solo redirige a index.html.
 - Una sola página: producto (fotos, precio, opción, cantidad, Comprar ahora, Agregar al carrito), descripción, cómo comprar y preguntas. En celular hay una barra fija con precio y Comprar ahora.
 - Animaciones suaves sin librerías: aparecer al bajar, botones que reaccionan y pulso en Comprar ahora.
-- Pago con tarjeta en modo demostración: no pide ni guarda datos de tarjeta. Si el pedido es de una sola opción con `linkMercadoPago`, abre ese link.
+- Pago con tarjeta: Mercado Pago Checkout Pro. `netlify/functions/crear-pago.js` (servidor de Netlify) crea el pago por el total exacto del carrito con los precios de `productos.js`. La clave va solo en Netlify como variable secreta `MP_ACCESS_TOKEN` (`TEST-...` = modo prueba). Sin clave, o fuera de Netlify, muestra "Modo demostración, acá se conecta Mercado Pago." La página no pide ni guarda datos de tarjeta.
+- `pago-resultado.html`: adonde vuelve el cliente desde Mercado Pago (aprobado / pendiente / no se completó). Si fue aprobado vacía el carrito y ofrece mandar los datos de envío por WhatsApp.
+- Publicación: Netlify (pasos en `sistema-web/plantilla-tienda/INSTRUCCIONES.md`).
 
 ## Datos de la ficha
 
@@ -106,3 +108,4 @@ Activar GitHub Pages (rama main, carpeta raíz).
 9. Nada de urgencia falsa: sin cuentas regresivas ni stock inventado. Ofertas solo con datos del dueño
    (el "Ahorrás $ 190" del Pack x2 sale de los precios: 2 x $ 790 = $ 1.580).
 10. Secciones: producto, descripción, cómo comprar y preguntas.
+11. Cobrar con Mercado Pago Checkout Pro conectado al carrito (total exacto, sin links por producto), clave secreta en Netlify, en modo prueba.

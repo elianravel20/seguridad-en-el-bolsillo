@@ -6,8 +6,12 @@
 //  - imagen / imagenesExtra: fotos de la galería (imagenesExtra puede ser []).
 //  - opciones: lo que el cliente elige (ej.: 1 unidad o pack). Cada una con:
 //      nombre, precio (solo el número, sin $ ni puntos),
-//      imagen (opcional: la foto que se muestra al elegirla)
-//      y linkMercadoPago (pegá el link de pago entre las comillas).
+//      detalle (opcional: texto que aparece en la descripción),
+//      e imagen (opcional: la foto que se muestra al elegirla).
+//    El pago con Mercado Pago se crea solo con estos precios (no hacen falta links de pago).
+//    Si el nombre de una opción tiene un número (ej.: "Pack x2"), la página
+//    calcula sola "Ahorrás $ ..." comparando con la primera opción.
+//    Si hay una sola opción, borrá el bloque de la segunda.
 // =====================================================================
 
 const PRODUCTOS = [
@@ -27,16 +31,17 @@ const PRODUCTOS = [
     opciones: [
       {
         nombre: "1 unidad",
-        precio: 790,
-        linkMercadoPago: ""
+        precio: 790
       },
       {
         nombre: "Pack x2",
         precio: 1390,
         detalle: "Una para vos y otra para alguien que querés cuidar.",
-        imagen: "img/imagen-5.jpg",
-        linkMercadoPago: ""
+        imagen: "img/imagen-5.jpg"
       }
     ]
   },
 ];
+
+// Para que la función de pago (servidor) lea los mismos precios. No borrar.
+if (typeof module !== "undefined" && module.exports) module.exports = PRODUCTOS;
